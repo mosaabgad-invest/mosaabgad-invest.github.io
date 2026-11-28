@@ -328,6 +328,32 @@ function route() {
 addEventListener('hashchange', route);
 route();
 
+/* ---------- عداد سنين الخبرة ---------- */
+function setupCounter() {
+  const node = $('#years');
+  const target = Number(node.dataset.target);
+  const format = new Intl.NumberFormat('ar-EG');
+  // اللي مفعّل تقليل الحركة بيشوف الرقم النهائي على طول
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  node.textContent = format.format(0);
+  const watcher = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    watcher.disconnect();
+    const duration = 2200;
+    let start;
+    const tick = now => {
+      start ??= now;
+      const progress = Math.min((now - start) / duration, 1);
+      // بيبدأ بسرعة ويهدى قرب الآخر
+      node.textContent = format.format(Math.round(target * (1 - (1 - progress) ** 2)));
+      if (progress < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }, { threshold: 0.6 });
+  watcher.observe(node);
+}
+setupCounter();
+
 /* ---------- بياناتك ---------- */
 const SOCIAL = { tiktok: 'تيك توك', youtube: 'يوتيوب', facebook: 'فيسبوك', instagram: 'إنستجرام' };
 

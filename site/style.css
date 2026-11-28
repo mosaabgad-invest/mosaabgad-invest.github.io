@@ -136,3 +136,21 @@ nav a.active{text-decoration:underline;text-underline-offset:6px}
 .area-block.chips li{background:#fff;border:1px solid var(--line);border-radius:999px;padding:2px 14px;font-size:.88rem}
 @media(max-width:700px){.area-blocks{grid-template-columns:1fr}.area-block,.area-location{padding:12px}}
 .area-close{display:block;margin:14px auto 0;font:600 .95rem Cairo,system-ui,sans-serif;background:#fff;color:var(--ink);border:1px solid var(--ink);border-radius:999px;padding:7px 24px;cursor:pointer}
+/* بطاقة التعريف وعداد سنين الخبرة */
+section.about.wrap{padding-top:22px}
+.about-card{display:flex;align-items:center;justify-content:space-between;gap:24px;background:linear-gradient(135deg,#fff 0%,#f1f1f1 100%);border:1px solid var(--line);border-inline-start:6px solid var(--ink);border-radius:16px;padding:22px 28px;box-shadow:0 8px 24px rgba(0,0,0,.07)}
+.about-text h2{font-family:'Aref Ruqaa',serif;font-size:2.2rem;line-height:1.6;border:0;padding:0}
+.about-role{font-size:1.15rem;font-weight:600}
+.about-role b{font-weight:800}
+.about-role+p{color:var(--muted);margin-top:4px}
+.about-count{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:160px;background:var(--brand);color:#fff;border-radius:14px;padding:12px 20px}
+.about-count .number{display:flex;direction:ltr;align-items:center;gap:2px;font-size:3.6rem;font-weight:800;line-height:1.25}
+.about-count .number span{font-size:2rem;color:#bbb}
+.about-count .number b{min-width:2ch;text-align:center;font-variant-numeric:tabular-nums}
+.about-count small{font-size:.9rem;font-weight:600;color:#ddd}
+@media(max-width:700px){
+  .about-card{flex-direction:column;text-align:center;gap:14px;padding:16px;border-inline-start-width:1px;border-top:5px solid var(--ink)}
+  .about-text h2{font-size:1.9rem}
+  .about-count{width:100%}
+  .about-count .number{font-size:3rem}
+}
