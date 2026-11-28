@@ -1,0 +1,38 @@
+[
+ {
+  "id": "new-cairo",
+  "name": "القاهرة الجديدة",
+  "about": "",
+  "features": []
+ },
+ {
+  "id": "sixth-settlement",
+  "name": "التجمع السادس",
+  "about": "",
+  "features": []
+ },
+ {
+  "id": "mostakbal-city",
+  "name": "المستقبل سيتي",
+  "about": "",
+  "features": []
+ },
+ {
+  "id": "new-capital",
+  "name": "العاصمة الإدارية الجديدة",
+  "about": "",
+  "features": []
+ },
+ {
+  "id": "north-coast",
+  "name": "الساحل الشمالي",
+  "about": "",
+  "features": []
+ },
+ {
+  "id": "ain-sokhna",
+  "name": "العين السخنة",
+  "about": "",
+  "features": []
+ }
+]
