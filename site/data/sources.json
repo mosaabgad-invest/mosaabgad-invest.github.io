@@ -1,0 +1,340 @@
+[
+ {
+  "group": "جهات رسمية",
+  "sites": [
+   {
+    "name": "وزارة الإسكان",
+    "url": "https://www.mhuc.gov.eg/"
+   },
+   {
+    "name": "هيئة المجتمعات العمرانية الجديدة",
+    "url": "http://www.newcities.gov.eg/"
+   },
+   {
+    "name": "أراضي هيئة المجتمعات العمرانية",
+    "url": "https://lands.nuca.gov.eg/"
+   },
+   {
+    "name": "مجلس الوزراء",
+    "url": "https://www.cabinet.gov.eg/"
+   },
+   {
+    "name": "البنك المركزي المصري",
+    "url": "https://www.cbe.org.eg/"
+   },
+   {
+    "name": "البورصة المصرية",
+    "url": "https://www.egx.com.eg/"
+   }
+  ]
+ },
+ {
+  "group": "صحف وقنوات",
+  "sites": [
+   {
+    "name": "بوابة الشروق",
+    "url": "https://www.shorouknews.com/",
+    "facebook": "https://www.facebook.com/shorouknews",
+    "x": "https://twitter.com/shorouk_news",
+    "youtube": "https://www.youtube.com/channel/UCGONWo6kCXGwtyA8SHrHIAw"
+   },
+   {
+    "name": "المصري اليوم",
+    "url": "https://www.almasryalyoum.com/",
+    "youtube": "https://www.youtube.com/@AlmasryAlyoum"
+   },
+   {
+    "name": "اليوم السابع",
+    "url": "https://www.youm7.com/",
+    "facebook": "https://www.facebook.com/Youm7",
+    "x": "https://x.com/youm7",
+    "youtube": "https://www.youtube.com/user/mubasheryoum7"
+   },
+   {
+    "name": "CBC",
+    "youtube": "https://www.youtube.com/@cbcegypt"
+   },
+   {
+    "name": "MBC مصر",
+    "youtube": "https://www.youtube.com/@mbcmasrtv"
+   },
+   {
+    "name": "ON",
+    "youtube": "https://www.youtube.com/@ontv"
+   },
+   {
+    "name": "نبض",
+    "url": "https://nabd.com/",
+    "facebook": "https://www.facebook.com/NabdApp",
+    "x": "https://twitter.com/NabdApp"
+   },
+   {
+    "name": "مصراوي",
+    "url": "https://www.masrawy.com/"
+   }
+  ]
+ },
+ {
+  "group": "مواقع عقارية",
+  "sites": [
+   {
+    "name": "Property Finder مصر",
+    "url": "https://www.propertyfinder.eg/"
+   },
+   {
+    "name": "عقارماب",
+    "url": "https://aqarmap.com.eg/"
+   },
+   {
+    "name": "جريدة العقارية",
+    "url": "https://aleqaria.com.eg/"
+   },
+   {
+    "name": "عقار 24",
+    "url": "https://aqaar24.com/"
+   },
+   {
+    "name": "Invest-Gate",
+    "url": "https://invest-gate.me/"
+   },
+   {
+    "name": "Daily News Egypt - عقارات",
+    "url": "https://dailynewsegypt.com/category/business/real-estate-a-construction-/"
+   }
+  ]
+ },
+ {
+  "group": "اقتصاد وبورصة وذهب",
+  "sites": [
+   {
+    "name": "Enterprise",
+    "url": "https://enterprise.news/"
+   },
+   {
+    "name": "Daily News Egypt",
+    "url": "https://www.dailynewsegypt.com/"
+   },
+   {
+    "name": "اقتصاد الشرق",
+    "url": "https://asharqbusiness.com/"
+   },
+   {
+    "name": "جريدة المال",
+    "url": "https://almalnews.com/"
+   },
+   {
+    "name": "جريدة البورصة",
+    "url": "https://www.alborsaanews.com/"
+   },
+   {
+    "name": "جريدة حابي",
+    "url": "https://hapijournal.com/"
+   },
+   {
+    "name": "الاقتصادي نيوز",
+    "url": "https://eleqtisadenews.com/"
+   },
+   {
+    "name": "الاقتصادي المصري",
+    "url": "https://masreconomist.com/"
+   },
+   {
+    "name": "آراب فاينانس",
+    "url": "https://www.arabfinance.com/"
+   },
+   {
+    "name": "EGX Hub",
+    "url": "https://egxhub.com/News"
+   },
+   {
+    "name": "iSagha لأسعار الذهب",
+    "url": "https://www.isagha.com/"
+   }
+  ]
+ },
+ {
+  "group": "أخبار مالية عالمية",
+  "sites": [
+   {
+    "name": "Bloomberg",
+    "url": "https://www.bloomberg.com/"
+   },
+   {
+    "name": "Reuters",
+    "url": "https://www.reuters.com/"
+   },
+   {
+    "name": "Financial Times",
+    "url": "https://www.ft.com/"
+   },
+   {
+    "name": "Wall Street Journal",
+    "url": "https://www.wsj.com/"
+   },
+   {
+    "name": "CNBC",
+    "url": "https://www.cnbc.com/"
+   },
+   {
+    "name": "Forbes",
+    "url": "https://www.forbes.com/"
+   },
+   {
+    "name": "The Economist",
+    "url": "https://www.economist.com/"
+   },
+   {
+    "name": "Business Insider",
+    "url": "https://www.businessinsider.com/"
+   },
+   {
+    "name": "MarketWatch",
+    "url": "https://www.marketwatch.com/"
+   },
+   {
+    "name": "Barron’s",
+    "url": "https://www.barrons.com/"
+   }
+  ]
+ },
+ {
+  "group": "أسواق الأسهم والاستثمار",
+  "sites": [
+   {
+    "name": "Yahoo Finance",
+    "url": "https://finance.yahoo.com/"
+   },
+   {
+    "name": "Investing.com",
+    "url": "https://www.investing.com/"
+   },
+   {
+    "name": "TradingView",
+    "url": "https://www.tradingview.com/"
+   },
+   {
+    "name": "Seeking Alpha",
+    "url": "https://seekingalpha.com/"
+   },
+   {
+    "name": "Morningstar",
+    "url": "https://www.morningstar.com/"
+   },
+   {
+    "name": "Nasdaq",
+    "url": "https://www.nasdaq.com/"
+   },
+   {
+    "name": "NYSE",
+    "url": "https://www.nyse.com/"
+   },
+   {
+    "name": "S&P Global",
+    "url": "https://www.spglobal.com/"
+   },
+   {
+    "name": "Zacks",
+    "url": "https://www.zacks.com/"
+   },
+   {
+    "name": "Stock Analysis",
+    "url": "https://stockanalysis.com/"
+   }
+  ]
+ },
+ {
+  "group": "الذهب والمعادن الثمينة",
+  "sites": [
+   {
+    "name": "Kitco",
+    "url": "https://www.kitco.com/"
+   },
+   {
+    "name": "World Gold Council",
+    "url": "https://www.gold.org/"
+   },
+   {
+    "name": "BullionVault",
+    "url": "https://www.bullionvault.com/"
+   },
+   {
+    "name": "Trading Economics",
+    "url": "https://tradingeconomics.com/"
+   },
+   {
+    "name": "Gold Price",
+    "url": "https://goldprice.org/"
+   },
+   {
+    "name": "CME Group",
+    "url": "https://www.cmegroup.com/"
+   }
+  ]
+ },
+ {
+  "group": "الاقتصاد العالمي والبنوك المركزية",
+  "sites": [
+   {
+    "name": "IMF",
+    "url": "https://www.imf.org/"
+   },
+   {
+    "name": "World Bank",
+    "url": "https://www.worldbank.org/"
+   },
+   {
+    "name": "Federal Reserve",
+    "url": "https://www.federalreserve.gov/"
+   },
+   {
+    "name": "European Central Bank",
+    "url": "https://www.ecb.europa.eu/"
+   },
+   {
+    "name": "OECD",
+    "url": "https://www.oecd.org/"
+   },
+   {
+    "name": "World Economic Forum",
+    "url": "https://www.weforum.org/"
+   },
+   {
+    "name": "US Bureau of Labor Statistics",
+    "url": "https://www.bls.gov/"
+   }
+  ]
+ },
+ {
+  "group": "العقارات والاستثمار العقاري عالمياً",
+  "sites": [
+   {
+    "name": "CBRE",
+    "url": "https://www.cbre.com/"
+   },
+   {
+    "name": "JLL",
+    "url": "https://www.jll.com/"
+   },
+   {
+    "name": "Knight Frank",
+    "url": "https://www.knightfrank.com/"
+   },
+   {
+    "name": "Savills",
+    "url": "https://www.savills.com/"
+   },
+   {
+    "name": "Colliers",
+    "url": "https://www.colliers.com/"
+   },
+   {
+    "name": "Cushman & Wakefield",
+    "url": "https://www.cushmanwakefield.com/"
+   },
+   {
+    "name": "Global Property Guide",
+    "url": "https://www.globalpropertyguide.com/"
+   }
+  ]
+ }
+]
