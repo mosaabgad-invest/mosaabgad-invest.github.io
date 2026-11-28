@@ -135,3 +135,4 @@ nav a.active{text-decoration:underline;text-underline-offset:6px}
 .area-panel .area-block.chips ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0}
 .area-block.chips li{background:#fff;border:1px solid var(--line);border-radius:999px;padding:2px 14px;font-size:.88rem}
 @media(max-width:700px){.area-blocks{grid-template-columns:1fr}.area-block,.area-location{padding:12px}}
+.area-close{display:block;margin:14px auto 0;font:600 .95rem Cairo,system-ui,sans-serif;background:#fff;color:var(--ink);border:1px solid var(--ink);border-radius:999px;padding:7px 24px;cursor:pointer}

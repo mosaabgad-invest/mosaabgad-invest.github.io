@@ -237,9 +237,29 @@ function showNews(auto, mine, translations) {
 let whatsappPhone = Promise.resolve('');
 
 function showAreas(areas) {
+  let opened = null;
+  const mark = () => buttons.forEach((b, i) => {
+    b.setAttribute('aria-pressed', areas[i] === opened);
+    b.setAttribute('aria-expanded', areas[i] === opened);
+  });
+  function close() {
+    opened = null;
+    mark();
+    $('#area-panel').hidden = true;
+    $('#area-panel').replaceChildren();
+    history.replaceState(null, '', location.pathname + location.search);
+  }
   const buttons = areas.map(area => {
     const button = el('button', { type: 'button', textContent: area.name });
-    button.onclick = () => { history.replaceState(null, '', `#area-${area.id}`); pick(area); };
+    button.setAttribute('aria-pressed', false);
+    button.setAttribute('aria-expanded', false);
+    button.setAttribute('aria-controls', 'area-panel');
+    // أول دوسة بتفتح التفاصيل، والتانية على نفس المنطقة بتقفلها
+    button.onclick = () => {
+      if (opened === area) return close();
+      history.replaceState(null, '', `#area-${area.id}`);
+      pick(area);
+    };
     return button;
   });
   const section = part => {
@@ -252,7 +272,9 @@ function showAreas(areas) {
       el('h4', { textContent: [part.icon, part.title].filter(Boolean).join(' ') }), body);
   };
   function pick(area) {
-    buttons.forEach((b, i) => b.setAttribute('aria-pressed', areas[i] === area));
+    opened = area;
+    mark();
+    $('#area-panel').hidden = false;
     const parts = [el('h3', { textContent: area.name })];
     if (area.english) parts.push(el('span', { className: 'muted', textContent: area.english, dir: 'ltr' }));
     if (area.about) parts.push(el('div', { className: 'area-location' },
@@ -262,7 +284,10 @@ function showAreas(areas) {
     if (!area.about && !sections.length)
       parts.push(el('p', { className: 'muted', textContent: 'تفاصيل المنطقة هتتضاف قريباً.' }));
     const box = el('div', {});
-    parts.push(box);
+    const closer = el('button', { type: 'button', className: 'area-close', textContent: 'إخفاء التفاصيل ✕' });
+    // الزرار ده في آخر التفاصيل، فبعد القفل بنرجّع العميل لقايمة المناطق
+    closer.onclick = () => { close(); $('#areas').scrollIntoView({ behavior: 'instant' }); };
+    parts.push(box, closer);
     $('#area-panel').replaceChildren(...parts);
     whatsappPhone.then(phone => {
       if (!phone) return;
@@ -273,7 +298,7 @@ function showAreas(areas) {
   }
   $('#area-list').replaceChildren(...buttons);
   const wanted = areas.find(area => location.hash === `#area-${area.id}`);
-  if (wanted || areas[0]) pick(wanted || areas[0]);
+  if (wanted) pick(wanted); // التفاصيل بتفتح لوحدها بس لو العميل داخل بلينك المنطقة
   if (wanted) setTimeout(() => $('#areas').scrollIntoView({ behavior: 'instant' }), 600);
 }
 
