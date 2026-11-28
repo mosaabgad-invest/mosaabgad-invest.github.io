@@ -233,7 +233,7 @@ function showNews(auto, mine, translations) {
 }
 
 /* ---------- دليل المناطق ---------- */
-// المعلومات في data/areas.json: "about" فقرة تعريفية (أو أكتر من فقرة في مصفوفة) و"features" قايمة المميزات
+// المعلومات في data/areas.json: "about" الموقع الجغرافي، و"sections" خانات فيها عنوان ومعاه "items" أو "text"
 let whatsappPhone = Promise.resolve('');
 
 function showAreas(areas) {
@@ -242,14 +242,24 @@ function showAreas(areas) {
     button.onclick = () => { history.replaceState(null, '', `#area-${area.id}`); pick(area); };
     return button;
   });
+  const section = part => {
+    const items = (part.items || []).filter(Boolean);
+    const body = items.length
+      ? el('ul', {}, ...items.map(text => el('li', { textContent: text, dir: 'auto' })))
+      : el('p', { textContent: part.text || '' });
+    const style = ['chips', 'wide'].includes(part.style) ? part.style : 'list';
+    return el('section', { className: `area-block ${style}` },
+      el('h4', { textContent: [part.icon, part.title].filter(Boolean).join(' ') }), body);
+  };
   function pick(area) {
     buttons.forEach((b, i) => b.setAttribute('aria-pressed', areas[i] === area));
-    const about = [area.about || []].flat().filter(Boolean);
-    const features = (area.features || []).filter(Boolean);
-    const parts = [el('h3', { textContent: area.name }), ...about.map(text => el('p', { textContent: text }))];
-    if (features.length) parts.push(el('h4', { textContent: 'المميزات' }),
-      el('ul', {}, ...features.map(text => el('li', { textContent: text }))));
-    if (!about.length && !features.length)
+    const parts = [el('h3', { textContent: area.name })];
+    if (area.english) parts.push(el('span', { className: 'muted', textContent: area.english, dir: 'ltr' }));
+    if (area.about) parts.push(el('div', { className: 'area-location' },
+      el('h4', { textContent: '🗺️ الموقع الجغرافي' }), el('p', { textContent: area.about })));
+    const sections = area.sections || [];
+    if (sections.length) parts.push(el('div', { className: 'area-blocks' }, ...sections.map(section)));
+    if (!area.about && !sections.length)
       parts.push(el('p', { className: 'muted', textContent: 'تفاصيل المنطقة هتتضاف قريباً.' }));
     const box = el('div', {});
     parts.push(box);
