@@ -106,7 +106,8 @@ function videoCard(v) {
   return el('article', { className: 'video' }, frame, el('h3', { textContent: v.title }));
 }
 
-const VIDEO_PAGE = 8;
+const VIDEO_FIRST = 2; // اللي بيظهر في الأول
+const VIDEO_PAGE = 6;  // بيتزاد مع كل ضغطة
 
 function showVideos(raw) {
   const videos = raw.flatMap(item => {
@@ -117,7 +118,7 @@ function showVideos(raw) {
     const info = url && parseVideo(url);
     return info ? [{ ...info, url, title: item.title || 'فيديو عقاري' }] : [];
   });
-  let shown = VIDEO_PAGE, current = 'all';
+  let shown = VIDEO_FIRST, current = 'all';
   const render = key => {
     current = key;
     const list = videos.filter(v => key === 'all' || v.platform === key);
