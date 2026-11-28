@@ -50,23 +50,9 @@ nav{flex-wrap:wrap}
 .source b{display:block;font-size:.95rem}
 .source span{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.85rem;color:var(--muted)}
 .source a{text-decoration:underline}
-.prices{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-block:18px 10px}
-.price{display:flex;flex-direction:column;align-items:center;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:18px 8px;text-align:center}
-.price.main{background:var(--brand);border-color:var(--brand);color:#fff}
-.price.main .tradingview-widget-copyright{color:#bbb}
-@media(max-width:700px){.prices{grid-template-columns:1fr}}
-.tradingview-widget-container{width:100%;margin-top:6px}
-.tradingview-widget-copyright{font-size:.75rem;color:var(--muted);text-decoration:underline}
 .hero-links .btn{font-size:.95rem;padding:7px 18px}
 .original{color:var(--muted);font-size:.8rem;text-align:left;margin-top:6px;line-height:1.5}
 @media(max-width:700px){.hero-links{display:grid;grid-template-columns:1fr 1fr;gap:8px}.hero-links .btn{text-align:center;padding:7px 6px;font-size:.85rem}}
-/* دايرة لكل سعر */
-.prices{display:flex;flex-wrap:wrap;justify-content:center;gap:24px}
-.price{width:min(340px,100%);aspect-ratio:1;border-radius:50%;justify-content:center;gap:6px;padding:20px 0;border-width:6px}
-.price.main{border-color:#8a8a8a}
-.price span{max-width:75%;line-height:1.5;font-weight:600}
-.price .tradingview-widget-container{width:82%}
-#gold-price>.muted{text-align:center}
 /* شريط أهم الأخبار */
 .breaking{display:flex;align-items:stretch;margin-top:20px;background:var(--brand);color:#fff;border-radius:12px;overflow:hidden}
 .breaking strong{flex:none;display:flex;align-items:center;background:#fff;color:#111;border:2px solid var(--brand);border-radius:0 12px 12px 0;padding:8px 16px;white-space:nowrap}
@@ -107,3 +93,22 @@ section.wrap{scroll-margin-top:100px}
 @media(min-width:701px) and (max-width:1000px){section.wrap{scroll-margin-top:165px}}
 @media(max-width:700px){.bar nav{overflow-x:auto;gap:12px;justify-content:flex-start}}
 @media(max-width:700px){.bar nav{gap:6px;font-size:.79rem;justify-content:space-between}}
+/* بار الأسعار تحت أهم الأخبار */
+section.rates.wrap{padding-top:10px}
+.rates-bar{display:flex;align-items:stretch;background:var(--brand);color:#fff;border-radius:12px;overflow:hidden}
+.rates-bar strong{flex:none;display:flex;align-items:center;justify-content:center;min-width:112px;background:#fff;color:#111;border:2px solid var(--brand);border-radius:0 12px 12px 0;padding:8px 14px;white-space:nowrap}
+.rates-bar .tradingview-widget-container{flex:1;min-width:0;min-height:48px;direction:ltr}
+.rates p{margin-top:6px;font-size:.75rem}
+@media(max-width:700px){.rates-bar strong{min-width:0;padding:8px 10px;font-size:.85rem}}
+/* الفيديوهات في صف واحد بالسحب يمين وشمال */
+.videos{display:flex;overflow-x:auto;gap:16px;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;padding-bottom:10px;margin-top:18px;scrollbar-width:thin}
+.videos .video{flex:0 0 min(300px,78%);scroll-snap-align:start}
+.videos .empty{flex:1}
+.video-arrows{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:8px;font-size:.8rem;color:var(--muted)}
+.video-arrows button{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:var(--brand);color:#fff;font-size:1.3rem;cursor:pointer}
+/* تاب المصادر */
+body:not(.sources-view) #sources{display:none}
+.sources-view main>:not(#sources),.sources-view footer{display:none!important}
+.sources-view #sources{min-height:70vh;padding-top:28px}
+.back{display:inline-block;margin-top:10px;font-weight:600;text-decoration:underline}
+nav a.active{text-decoration:underline;text-underline-offset:6px}

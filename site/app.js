@@ -87,9 +87,8 @@ function videoCard(v) {
   const frame = el('div', { className: v.wide ? 'frame wide' : 'frame' });
   if (v.thumb) frame.append(el('img', { src: v.thumb, alt: '', loading: 'lazy' }));
   if (v.direct && v.embed) {
-    frame.append(el('iframe', {
-      src: v.embed, title: v.title, loading: 'lazy', allow: 'encrypted-media; picture-in-picture; fullscreen'
-    }));
+    frame.dataset.src = v.embed;
+    frame.dataset.title = v.title;
     return el('article', { className: 'video' }, frame, el('h3', { textContent: v.title }));
   }
   const label = [el('b', { textContent: '▶' }), el('span', { textContent: PLATFORMS[v.platform] })];
@@ -106,9 +105,6 @@ function videoCard(v) {
   return el('article', { className: 'video' }, frame, el('h3', { textContent: v.title }));
 }
 
-const VIDEO_FIRST = 2; // اللي بيظهر في الأول
-const VIDEO_PAGE = 6;  // بيتزاد مع كل ضغطة
-
 function showVideos(raw) {
   const videos = raw.flatMap(item => {
     if (/^videos\/[^?#]+\.(mp4|webm|m4v)$/i.test(item.file || '')) {
@@ -118,23 +114,33 @@ function showVideos(raw) {
     const info = url && parseVideo(url);
     return info ? [{ ...info, url, title: item.title || 'فيديو عقاري' }] : [];
   });
-  let shown = VIDEO_FIRST, current = 'all';
+  const row = $('#video-list');
+  const loader = new IntersectionObserver(entries => entries.forEach(({ isIntersecting, target }) => {
+    if (!isIntersecting) return;
+    loader.unobserve(target);
+    target.append(el('iframe', {
+      src: target.dataset.src, title: target.dataset.title, loading: 'lazy',
+      allow: 'encrypted-media; picture-in-picture; fullscreen'
+    }));
+  }), { root: row, rootMargin: '0px 80% 0px 80%' });
   const render = key => {
-    current = key;
     const list = videos.filter(v => key === 'all' || v.platform === key);
-    $('#more-videos').hidden = list.length <= shown;
-    $('#video-list').replaceChildren(...(list.length ? list.slice(0, shown).map(videoCard)
+    loader.disconnect();
+    row.replaceChildren(...(list.length ? list.map(videoCard)
       : [el('p', { className: 'empty', textContent: 'الفيديوهات هتظهر هنا قريباً.' })]));
+    row.scrollLeft = 0;
+    row.querySelectorAll('[data-src]').forEach(frame => loader.observe(frame));
+    $('#video-arrows').hidden = list.length < 2;
   };
+  const move = direction => {
+    const card = row.firstElementChild;
+    if (card) row.scrollBy({ left: direction * (card.offsetWidth + 16), behavior: 'smooth' });
+  };
+  $('#video-next').onclick = () => move(-1);
+  $('#video-prev').onclick = () => move(1);
   const used = Object.keys(PLATFORMS).filter(p => videos.some(v => v.platform === p));
   if (used.length > 1) tabs($('#video-tabs'), [['all', 'الكل'], ...used.map(p => [p, PLATFORMS[p]])], render);
   render('all');
-  $('#more-videos').onclick = () => {
-    const list = videos.filter(v => current === 'all' || v.platform === current);
-    $('#video-list').append(...list.slice(shown, shown + VIDEO_PAGE).map(videoCard));
-    shown += VIDEO_PAGE;
-    $('#more-videos').hidden = list.length <= shown;
-  };
 }
 
 /* ---------- الأخبار ---------- */
@@ -239,6 +245,18 @@ function showSources(groups) {
         return url ? [link(url, { textContent: label })] : [];
       })))))));
 }
+
+// دليل المصادر بيظهر لوحده لما العميل يفتح تاب "المصادر"
+function route() {
+  const onSources = location.hash === '#sources';
+  const wasOnSources = document.body.classList.contains('sources-view');
+  document.body.classList.toggle('sources-view', onSources);
+  $('nav a[href="#sources"]').classList.toggle('active', onSources);
+  if (onSources) window.scrollTo({ top: 0, behavior: 'instant' });
+  else if (wasOnSources) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
+}
+addEventListener('hashchange', route);
+route();
 
 /* ---------- بياناتك ---------- */
 const SOCIAL = { tiktok: 'تيك توك', youtube: 'يوتيوب', facebook: 'فيسبوك', instagram: 'إنستجرام' };

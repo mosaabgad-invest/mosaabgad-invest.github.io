@@ -18,7 +18,7 @@
       <span>واتساب <bdi dir="ltr" id="whatsapp-number"></bdi></span>
     </a>
     <nav>
-      <a href="#gold-price">الذهب والدولار</a>
+      <a href="#gold-price">الأسعار</a>
       <a href="#videos">الفيديوهات</a>
       <a href="#news">الأخبار</a>
       <a href="#sources">المصادر</a>
@@ -49,40 +49,30 @@
     <button type="button" id="pause" aria-pressed="false" aria-label="إيقاف حركة الشريط">❚❚</button>
   </div>
 
-  <section id="gold-price" class="wrap">
-    <h2>الذهب والدولار</h2>
-    <div class="prices">
-      <div class="price main">
-        <span>أونصة الذهب عالمياً (بالدولار)</span>
-        <!-- أداة TradingView الرسمية للمواقع. لازم لينك علامتهم يفضل ظاهر -->
-        <div class="tradingview-widget-container">
-          <div class="tradingview-widget-container__widget"></div>
-          <div class="tradingview-widget-copyright"><a href="https://www.tradingview.com/symbols/XAUUSD/" target="_blank" rel="noopener">XAUUSD</a> من TradingView</div>
-          <script src="https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js" async>
-          {"symbol": "OANDA:XAUUSD", "width": "100%", "colorTheme": "dark", "isTransparent": true, "locale": "ar_AE"}
-          </script>
-        </div>
-      </div>
-      <div class="price">
-        <span>الدولار مقابل الجنيه المصري</span>
-        <!-- أداة TradingView الرسمية للمواقع. لازم لينك علامتهم يفضل ظاهر -->
-        <div class="tradingview-widget-container">
-          <div class="tradingview-widget-container__widget"></div>
-          <div class="tradingview-widget-copyright"><a href="https://www.tradingview.com/symbols/USDEGP/" target="_blank" rel="noopener">USDEGP</a> من TradingView</div>
-          <script src="https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js" async>
-          {"symbol": "FX_IDC:USDEGP", "width": "100%", "colorTheme": "light", "isTransparent": true, "locale": "ar_AE"}
-          </script>
-        </div>
+  <section id="gold-price" class="rates wrap" aria-label="أسعار الذهب والفضة والدولار">
+    <div class="rates-bar">
+      <strong>الأسعار</strong>
+      <!-- أداة TradingView الرسمية للمواقع. لازم لينك علامتهم يفضل ظاهر -->
+      <div class="tradingview-widget-container">
+        <div class="tradingview-widget-container__widget"></div>
+        <script src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
+        {"symbols": [{"proName": "OANDA:XAUUSD", "title": "أونصة الذهب"}, {"proName": "OANDA:XAGUSD", "title": "أونصة الفضة"}, {"proName": "FX_IDC:USDEGP", "title": "الدولار / الجنيه"}], "showSymbolLogo": true, "colorTheme": "dark", "isTransparent": true, "displayMode": "regular", "locale": "ar_AE"}
+        </script>
       </div>
     </div>
-    <p class="muted">أسعار استرشادية من سوق العملات والمعادن العالمي، وبتقف عند آخر سعر وقت إغلاق السوق. ممكن تختلف عن أسعار البنوك ومحلات الصاغة في مصر.</p>
+    <p class="muted">الذهب والفضة بالدولار. أسعار استرشادية من السوق العالمي، وممكن تختلف عن أسعار البنوك والصاغة في مصر.
+      <a href="https://www.tradingview.com/" target="_blank" rel="noopener"><u>الأسعار من TradingView</u></a></p>
   </section>
 
   <section id="videos" class="wrap">
     <h2>الفيديوهات العقارية</h2>
     <div class="tabs" id="video-tabs"></div>
     <div class="videos" id="video-list"></div>
-    <button class="btn ghost more" id="more-videos" hidden>عرض فيديوهات أكتر</button>
+    <div class="video-arrows" id="video-arrows">
+      <button type="button" id="video-prev" aria-label="الفيديو اللي قبله">→</button>
+      <span>اسحب أو دوس على السهم للفيديو التالي</span>
+      <button type="button" id="video-next" aria-label="الفيديو اللي بعده">←</button>
+    </div>
   </section>
 
   <section id="news" class="wrap">
@@ -96,6 +86,7 @@
 
   <section id="sources" class="wrap">
     <h2>دليل المصادر</h2>
+    <p><a class="back" href="#top">→ رجوع للصفحة الرئيسية</a></p>
     <div class="sources" id="source-list"></div>
   </section>
 
