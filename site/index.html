@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مصعب جاد | عقارات واقتصاد مصر</title>
+<meta name="description" content="كل ما يهمك في الاستثمار: الذهب، العقارات، الأسهم">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top"><span class="avatar" id="avatar" aria-hidden="true"></span><span data-name>مصعب جاد</span></a>
+    <a class="whatsapp" id="whatsapp" target="_blank" rel="noopener" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z"/><path fill="currentColor" d="M9 7.5c.3 0 .6 0 .8.5l.8 2c.1.2 0 .4-.1.6l-.6.7c.7 1.400 1.800 2.400 3.200 3.100l.7-.8c.2-.2.400-.2.6-.1l1.9.9c.3.1.4.300.4.500 0 .9-.9 1.900-1.900 2-2.600.200-7-3.400-7.300-6.600-.100-1.200.800-2.800 1.500-2.800z"/></svg>
+      <span>واتساب <bdi dir="ltr" id="whatsapp-number"></bdi></span>
+    </a>
+    <nav>
+      <a href="#gold-price">الذهب والدولار</a>
+      <a href="#videos">الفيديوهات</a>
+      <a href="#articles">مقالاتي</a>
+      <a href="#news">الأخبار</a>
+      <a href="#sources">المصادر</a>
+      <a href="#contact">تواصل</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <h1 data-headline>كل جديد في عقارات مصر</h1>
+      <p data-bio>كل ما يهمك في الاستثمار: الذهب، العقارات، الأسهم.</p>
+      <div class="actions hero-links">
+        <a class="btn" href="#videos">فيديوهات عقارية</a>
+        <a class="btn ghost" href="#news" data-news="all">آخر الأخبار</a>
+        <a class="btn ghost" href="#news" data-news="gold">أخبار الذهب</a>
+        <a class="btn ghost" href="#news" data-news="markets">أخبار البورصة</a>
+        <a class="btn ghost" href="#news" data-news="realestate">أخبار العقارات</a>
+        <a class="btn ghost" href="#news" data-news="economy">أخبار اقتصادية عامة</a>
+        <a class="btn ghost wide" href="#articles">مقالاتي</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="breaking wrap" id="breaking" hidden>
+    <strong>أهم الأخبار</strong>
+    <div class="marquee"><div class="track" id="track"></div></div>
+    <button type="button" id="pause" aria-pressed="false" aria-label="إيقاف حركة الشريط">❚❚</button>
+  </div>
+
+  <section id="gold-price" class="wrap">
+    <h2>الذهب والدولار</h2>
+    <div class="prices">
+      <div class="price main">
+        <span>أونصة الذهب عالمياً (بالدولار)</span>
+        <!-- أداة TradingView الرسمية للمواقع. لازم لينك علامتهم يفضل ظاهر -->
+        <div class="tradingview-widget-container">
+          <div class="tradingview-widget-container__widget"></div>
+          <div class="tradingview-widget-copyright"><a href="https://www.tradingview.com/symbols/XAUUSD/" target="_blank" rel="noopener">XAUUSD</a> من TradingView</div>
+          <script src="https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js" async>
+          {"symbol": "OANDA:XAUUSD", "width": "100%", "colorTheme": "dark", "isTransparent": true, "locale": "ar_AE"}
+          </script>
+        </div>
+      </div>
+      <div class="price">
+        <span>الدولار مقابل الجنيه المصري</span>
+        <!-- أداة TradingView الرسمية للمواقع. لازم لينك علامتهم يفضل ظاهر -->
+        <div class="tradingview-widget-container">
+          <div class="tradingview-widget-container__widget"></div>
+          <div class="tradingview-widget-copyright"><a href="https://www.tradingview.com/symbols/USDEGP/" target="_blank" rel="noopener">USDEGP</a> من TradingView</div>
+          <script src="https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js" async>
+          {"symbol": "FX_IDC:USDEGP", "width": "100%", "colorTheme": "light", "isTransparent": true, "locale": "ar_AE"}
+          </script>
+        </div>
+      </div>
+    </div>
+    <p class="muted">أسعار استرشادية من سوق العملات والمعادن العالمي، وبتقف عند آخر سعر وقت إغلاق السوق. ممكن تختلف عن أسعار البنوك ومحلات الصاغة في مصر.</p>
+  </section>
+
+  <section id="videos" class="wrap">
+    <h2>الفيديوهات العقارية</h2>
+    <div class="tabs" id="video-tabs"></div>
+    <div class="videos" id="video-list"></div>
+    <button class="btn ghost more" id="more-videos" hidden>عرض فيديوهات أكتر</button>
+  </section>
+
+  <section id="articles" class="wrap">
+    <h2>مقالاتي</h2>
+    <p class="muted">ملخصات وتحليلات بأسلوبي، وتحت كل مقال المصادر اللي اعتمدت عليها. المحتوى للتوعية، ومش توصية بالشراء أو البيع.</p>
+    <div class="articles" id="article-list"></div>
+  </section>
+
+  <section id="news" class="wrap">
+    <h2>آخر الأخبار</h2>
+    <p class="muted" id="updated"></p>
+    <div class="tabs" id="news-tabs"></div>
+    <select id="source-filter" aria-label="اختار المصدر"></select>
+    <div class="news" id="news-list"></div>
+    <button class="btn ghost more" id="more" hidden>عرض المزيد</button>
+  </section>
+
+  <section id="sources" class="wrap">
+    <h2>دليل المصادر</h2>
+    <div class="sources" id="source-list"></div>
+  </section>
+
+  <section id="contact" class="wrap contact">
+    <h2>تواصل معي</h2>
+    <p>للاستفسار عن أي مشروع أو وحدة.</p>
+    <div class="actions" id="links"></div>
+  </section>
+</main>
+
+<footer class="wrap muted">
+  <p>الأخبار الآلية مملوكة لمصادرها، ويعرض الموقع العنوان ورابط الخبر الأصلي فقط.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
