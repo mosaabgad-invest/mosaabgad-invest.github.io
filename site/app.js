@@ -232,6 +232,41 @@ function showNews(auto, mine, translations) {
   render();
 }
 
+/* ---------- دليل المناطق ---------- */
+// المعلومات في data/areas.json: "about" فقرة تعريفية (أو أكتر من فقرة في مصفوفة) و"features" قايمة المميزات
+let whatsappPhone = Promise.resolve('');
+
+function showAreas(areas) {
+  const buttons = areas.map(area => {
+    const button = el('button', { type: 'button', textContent: area.name });
+    button.onclick = () => { history.replaceState(null, '', `#area-${area.id}`); pick(area); };
+    return button;
+  });
+  function pick(area) {
+    buttons.forEach((b, i) => b.setAttribute('aria-pressed', areas[i] === area));
+    const about = [area.about || []].flat().filter(Boolean);
+    const features = (area.features || []).filter(Boolean);
+    const parts = [el('h3', { textContent: area.name }), ...about.map(text => el('p', { textContent: text }))];
+    if (features.length) parts.push(el('h4', { textContent: 'المميزات' }),
+      el('ul', {}, ...features.map(text => el('li', { textContent: text }))));
+    if (!about.length && !features.length)
+      parts.push(el('p', { className: 'muted', textContent: 'تفاصيل المنطقة هتتضاف قريباً.' }));
+    const box = el('div', {});
+    parts.push(box);
+    $('#area-panel').replaceChildren(...parts);
+    whatsappPhone.then(phone => {
+      if (!phone) return;
+      const url = new URL(`https://wa.me/${phone}`);
+      url.searchParams.set('text', `السلام عليكم، عايز أعرف تفاصيل أكتر عن ${area.name}`);
+      box.replaceChildren(link(url, { className: 'btn area-ask', textContent: `اسأل عن ${area.name} على واتساب` }));
+    });
+  }
+  $('#area-list').replaceChildren(...buttons);
+  const wanted = areas.find(area => location.hash === `#area-${area.id}`);
+  if (wanted || areas[0]) pick(wanted || areas[0]);
+  if (wanted) setTimeout(() => $('#areas').scrollIntoView({ behavior: 'instant' }), 600);
+}
+
 /* ---------- دليل المصادر ---------- */
 const CHANNELS = { url: 'الموقع', facebook: 'فيسبوك', x: 'تويتر (X)', youtube: 'يوتيوب' };
 
@@ -293,7 +328,10 @@ function showProfile(c) {
   $('#links').replaceChildren(...links);
 }
 
-load('config.json', {}).then(showProfile);
+const config = load('config.json', {});
+config.then(showProfile);
+whatsappPhone = config.then(c => String(c.whatsapp || '').replace(/\D/g, ''));
+load('areas.json', []).then(showAreas);
 load('videos.json', []).then(showVideos);
 load('sources.json', []).then(showSources);
 Promise.all([load('news.json', { items: [] }), load('my-news.json', []), load('translations.json', {})])

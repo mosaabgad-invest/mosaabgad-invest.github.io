@@ -112,3 +112,14 @@ body:not(.sources-view) #sources{display:none}
 .sources-view #sources{min-height:70vh;padding-top:28px}
 .back{display:inline-block;margin-top:10px;font-weight:600;text-decoration:underline}
 nav a.active{text-decoration:underline;text-underline-offset:6px}
+/* دليل المناطق */
+.area-list{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.area-list button{font:600 .95rem Cairo,system-ui,sans-serif;background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:14px 8px;cursor:pointer}
+.area-list button[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+.area-panel{margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.area-panel h3{font-size:1.3rem}
+.area-panel p{margin-top:10px;white-space:pre-line}
+.area-panel h4{margin-top:16px}
+.area-panel ul{padding-inline-start:22px}
+.area-ask{margin-top:18px;background:var(--brand);border-color:var(--brand);color:#fff}
+@media(max-width:700px){.area-list{grid-template-columns:1fr 1fr}.area-list button{font-size:.85rem;padding:12px 4px}.area-panel{padding:14px 16px}}
