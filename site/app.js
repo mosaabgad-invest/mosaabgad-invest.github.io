@@ -225,45 +225,6 @@ function showNews(auto, mine, translations) {
   render();
 }
 
-/* ---------- مقالاتي ---------- */
-function articleCard(a) {
-  const card = el('details', { className: 'article', id: `article-${a.id}` },
-    el('summary', {},
-      el('h3', { textContent: a.title }),
-      ...(a.section ? [el('span', { className: 'section-tag', textContent: a.section })] : []),
-      el('span', { className: 'muted', textContent: formatDate(a.date) }),
-      el('p', { textContent: a.summary || '' })),
-    ...(a.body || []).map(text => el('p', { textContent: text })));
-  if (a.opinion) card.append(el('div', { className: 'opinion' },
-    el('b', { textContent: 'رأيي' }), el('p', { textContent: a.opinion })));
-  card.append(el('h4', { textContent: 'المصادر' }), el('ul', {}, ...a.sources.map(s =>
-    el('li', {}, link(s.url, { textContent: s.name, dir: 'auto' })))));
-  // لينك خاص بكل مقال للمشاركة
-  card.addEventListener('toggle', () => { if (card.open) history.replaceState(null, '', `#${card.id}`); });
-  return card;
-}
-
-function showArticles(raw) {
-  // المسودات والمقالات اللي من غير مصدر مش بتظهر
-  const list = raw.filter(a => !a.draft && a.title && /^[\w-]+$/.test(a.id || ''))
-    .map(a => ({ ...a, sources: (a.sources || []).flatMap(s => {
-      const url = safeUrl(s.url);
-      return url ? [{ url, name: s.name || url.hostname }] : [];
-    }) }))
-    .filter(a => a.sources.length)
-    .sort((x, y) => String(y.date).localeCompare(String(x.date)));
-  $('#article-list').replaceChildren(...(list.length ? list.map(articleCard)
-    : [el('p', { className: 'empty', textContent: 'المقالات هتظهر هنا قريباً.' })]));
-  const target = location.hash.startsWith('#article-') && document.getElementById(location.hash.slice(1));
-  if (target) {
-    target.open = true;
-    // الفيديوهات اللي فوق ممكن تتحمل بعد المقال وتغيّر مكانه، فبنعيد الضبط بعد شوية
-    const jump = () => target.scrollIntoView({ behavior: 'instant' });
-    jump();
-    setTimeout(jump, 800);
-  }
-}
-
 /* ---------- دليل المصادر ---------- */
 const CHANNELS = { url: 'الموقع', facebook: 'فيسبوك', x: 'تويتر (X)', youtube: 'يوتيوب' };
 
@@ -316,6 +277,5 @@ function showProfile(c) {
 load('config.json', {}).then(showProfile);
 load('videos.json', []).then(showVideos);
 load('sources.json', []).then(showSources);
-load('articles.json', []).then(showArticles);
 Promise.all([load('news.json', { items: [] }), load('my-news.json', []), load('translations.json', {})])
   .then(([auto, mine, translations]) => showNews(auto, mine, translations));
