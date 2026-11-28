@@ -31,6 +31,39 @@
 <main id="top">
   <section class="hero">
     <div class="wrap">
+      <div class="about-card" role="group" aria-label="نبذة عن مصعب جاد">
+        <div class="about-text">
+          <p class="about-name">مصعب جاد</p>
+          <span class="about-line" aria-hidden="true"></span>
+          <p class="about-role">شريك مؤسس</p>
+          <p class="about-company">رايت واي لإدارة الممتلكات العقارية</p>
+          <p class="about-exp">خبرة أكثر من ١٥ سنة في مجال الاستثمار والعقارات</p>
+        </div>
+        <div class="about-count" role="img" aria-label="أكثر من ١٥ سنة خبرة">
+          <div class="number" aria-hidden="true"><span>+</span><b id="years" data-target="15">١٥</b></div>
+          <small aria-hidden="true">سنة خبرة</small>
+        </div>
+      </div>
+  <div class="breaking wrap" id="breaking" hidden>
+    <strong>أهم الأخبار</strong>
+    <div class="marquee"><div class="track" id="track"></div></div>
+    <button type="button" id="pause" aria-pressed="false" aria-label="إيقاف حركة الشريط">❚❚</button>
+  </div>
+
+  <section id="gold-price" class="rates wrap" aria-label="أسعار الذهب والفضة والدولار">
+    <div class="rates-bar">
+      <!-- أداة TradingView الرسمية للمواقع. لازم لينك علامتهم يفضل ظاهر -->
+      <div class="tradingview-widget-container">
+        <div class="tradingview-widget-container__widget"></div>
+        <script src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
+        {"symbols": [{"proName": "OANDA:XAUUSD", "title": "سعر الذهب"}, {"proName": "OANDA:XAGUSD", "title": "سعر الفضة"}, {"proName": "FX_IDC:USDEGP", "title": "سعر الدولار"}], "showSymbolLogo": true, "colorTheme": "dark", "isTransparent": true, "displayMode": "regular", "locale": "ar_AE"}
+        </script>
+      </div>
+    </div>
+    <p class="muted">الذهب والفضة: سعر الأونصة بالدولار. الدولار: بالجنيه المصري. أسعار استرشادية من السوق العالمي، وممكن تختلف عن أسعار البنوك والصاغة في مصر.
+      <a href="https://www.tradingview.com/" target="_blank" rel="noopener"><u>الأسعار من TradingView</u></a></p>
+  </section>
+
       <h1 data-headline>كل جديد في عالم الاستثمار</h1>
       <p data-bio>كل ما يهمك في الاستثمار: الذهب، العقارات، الأسهم.</p>
       <div class="actions hero-links">
@@ -43,41 +76,6 @@
         <a class="btn ghost wide" href="#areas">دليل المناطق العقارية</a>
       </div>
     </div>
-  </section>
-
-  <section class="about wrap" aria-label="نبذة عن مصعب جاد">
-    <div class="about-card">
-      <div class="about-text">
-        <h2>مصعب جاد</h2>
-        <p class="about-role">شريك مؤسس <b>رايت واي</b></p>
-        <p>خبرة أكثر من ١٥ سنة في مجال الاستثمار والعقارات</p>
-      </div>
-      <div class="about-count" role="img" aria-label="أكثر من ١٥ سنة خبرة">
-        <div class="number" aria-hidden="true"><span>+</span><b id="years" data-target="15">١٥</b></div>
-        <small aria-hidden="true">سنة خبرة</small>
-      </div>
-    </div>
-  </section>
-
-  <div class="breaking wrap" id="breaking" hidden>
-    <strong>أهم الأخبار</strong>
-    <div class="marquee"><div class="track" id="track"></div></div>
-    <button type="button" id="pause" aria-pressed="false" aria-label="إيقاف حركة الشريط">❚❚</button>
-  </div>
-
-  <section id="gold-price" class="rates wrap" aria-label="أسعار الذهب والفضة والدولار">
-    <div class="rates-bar">
-      <strong>الأسعار</strong>
-      <!-- أداة TradingView الرسمية للمواقع. لازم لينك علامتهم يفضل ظاهر -->
-      <div class="tradingview-widget-container">
-        <div class="tradingview-widget-container__widget"></div>
-        <script src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
-        {"symbols": [{"proName": "OANDA:XAUUSD", "title": "أونصة الذهب"}, {"proName": "OANDA:XAGUSD", "title": "أونصة الفضة"}, {"proName": "FX_IDC:USDEGP", "title": "الدولار / الجنيه"}], "showSymbolLogo": true, "colorTheme": "dark", "isTransparent": true, "displayMode": "regular", "locale": "ar_AE"}
-        </script>
-      </div>
-    </div>
-    <p class="muted">الذهب والفضة بالدولار. أسعار استرشادية من السوق العالمي، وممكن تختلف عن أسعار البنوك والصاغة في مصر.
-      <a href="https://www.tradingview.com/" target="_blank" rel="noopener"><u>الأسعار من TradingView</u></a></p>
   </section>
 
   <section id="areas" class="wrap">
