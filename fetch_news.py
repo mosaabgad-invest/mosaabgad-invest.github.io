@@ -103,8 +103,14 @@ CATEGORIES = [
 ]
 
 
+# مواقع اسمها طالع على شكل عنوان إنترنت، غالباً مش مصادر معروفة
+ADDRESS = words(r"https?:|www\.|\.(com|net|org|info|news|eg)\b")
+KNOWN_DOMAIN_NAMES = {"Investing.com"}
+MIN_WORDS = 4  # أقل من كده بيبقى غالباً عنوان قسم مش خبر
+
+
 def classify(title):
-    if SKIP.search(title):
+    if len(title.split()) < MIN_WORDS or SKIP.search(title):
         return None
     text = BANKS.sub("بنك", title)
     return next((name for name, pattern in CATEGORIES if pattern.search(text)), None)
@@ -134,6 +140,8 @@ def parse_feed(data, source, world=False):
         if publisher and title.endswith(" - " + publisher):
             title = title[: -len(publisher) - 3].strip()
         if publisher in ("Facebook", "Instagram", "TikTok"):
+            continue
+        if not source and publisher not in KNOWN_DOMAIN_NAMES and ADDRESS.search(publisher):
             continue
         name = {"Masrawy": "مصراوي"}.get(name, name)
         # بعض المواقع بتكرر اسمها جوه العنوان
