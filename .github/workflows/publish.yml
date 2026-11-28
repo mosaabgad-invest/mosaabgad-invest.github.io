@@ -24,6 +24,10 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url || steps.retry.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      # لو السحب الجديد فشل، نفضل على آخر أخبار منشورة بدل النسخة القديمة اللي في الملفات
+      - name: Keep the last published news
+        run: curl -fsS -m 30 https://mosaabgad-invest.github.io/data/news.json -o live.json && python3 -c "import json;assert json.load(open('live.json'))['items']" && cp live.json site/data/news.json
+        continue-on-error: true
       - name: Fetch latest news
         run: python3 fetch_news.py
         continue-on-error: true   # لو السحب فشل، الموقع يتنشر بآخر نسخة محفوظة
